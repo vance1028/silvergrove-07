@@ -166,7 +166,7 @@ func (w *Workflow) TimedOutStage(now time.Time) (Stage, bool) {
 		if st == nil {
 			continue
 		}
-		if st.Status == StageCompleted {
+		if st.Status == StageCompleted || st.Status == StageFailed {
 			continue
 		}
 		if !st.Deadline.IsZero() && now.After(st.Deadline) {
